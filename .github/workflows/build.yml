@@ -23,8 +23,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: samotsvety-apk/package.json
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -45,7 +43,7 @@ jobs:
         working-directory: samotsvety-apk
         run: npm install
 
-      - name: Prepare game files
+      - name: Prepare game
         working-directory: samotsvety-apk
         run: |
           mkdir -p www
@@ -57,6 +55,57 @@ jobs:
       - name: Create Android project
         working-directory: samotsvety-apk
         run: npx cap add android
+
+      - name: Generate application icons
+        working-directory: samotsvety-apk
+        run: |
+          test -f app-icon.png
+          pip install Pillow
+
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+
+          source = Image.open("app-icon.png").convert("RGBA")
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          res = Path("android/app/src/main/res")
+
+          for folder, size in sizes.items():
+              target = res / folder
+              target.mkdir(parents=True, exist_ok=True)
+
+              icon = ImageOps.fit(
+                  source,
+                  (size, size),
+                  method=Image.Resampling.LANCZOS
+              )
+
+              icon.save(target / "ic_launcher.png")
+              icon.save(target / "ic_launcher_round.png")
+
+          # Disable default adaptive icons so Android
+          # uses the newly generated launcher PNG files.
+          adaptive = res / "mipmap-anydpi-v26"
+
+          if adaptive.exists():
+              for name in [
+                  "ic_launcher.xml",
+                  "ic_launcher_round.xml"
+              ]:
+                  path = adaptive / name
+                  if path.exists():
+                      path.unlink()
+
+          print("Application icons generated successfully")
+          PY
 
       - name: Sync Android project
         working-directory: samotsvety-apk
