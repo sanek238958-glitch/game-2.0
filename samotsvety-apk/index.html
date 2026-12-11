@@ -119,6 +119,120 @@ button{font:inherit;font-weight:600;background:var(--acc);color:#1b1530;border:0
 #tools{order:5}
 #code{width:min(320px,80vw);font:inherit;font-size:12px;padding:8px;border-radius:10px;border:2px solid var(--acc);background:var(--card);color:var(--fg)}
 .nd.chest{width:48px;height:48px;font-size:24px;background:linear-gradient(#ffd86b,#c98a14)!important;animation:none}
+
+/* ===== Fantasy crystal redesign: visual layer only ===== */
+:root{
+ --bg:#090d24;--fg:#f4efff;--card:rgba(25,27,62,.88);--acc:#9b70ff;
+ --gold:#ffd98a;--violet:#a987ff;--line:rgba(202,180,255,.28);
+ color-scheme:dark;
+}
+html,body{min-height:100%;background:#090d24}
+body{
+ background:
+  radial-gradient(ellipse at 50% -12%,rgba(107,73,190,.48),transparent 52%),
+  radial-gradient(ellipse at 4% 85%,rgba(26,104,135,.22),transparent 42%),
+  radial-gradient(ellipse at 100% 65%,rgba(116,56,151,.2),transparent 42%),
+  linear-gradient(160deg,#090d24 0%,#111333 52%,#080d20 100%);
+ color:var(--fg);gap:14px;padding:20px 10px;
+}
+#fx{opacity:.62}
+#fx::before{
+ background:radial-gradient(ellipse at 50% 50%,rgba(115,81,201,.13),transparent 60%),
+ linear-gradient(120deg,rgba(43,27,93,.2),rgba(22,87,117,.12),rgba(126,74,164,.18));
+}
+.sp{filter:drop-shadow(0 0 7px currentColor);opacity:.28}
+h1{
+ font-size:clamp(30px,7vw,42px);letter-spacing:.03em;
+ background:linear-gradient(180deg,#fff8d9 0%,#e5c7ff 42%,#9f82ff 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 14px rgba(151,111,255,.42));
+}
+p{line-height:1.55}
+#menu,#levels,#game,#set,#ach,#shop{
+ box-sizing:border-box;width:min(100%,520px);padding:22px 18px;
+ border:1px solid var(--line);border-radius:26px;
+ background:linear-gradient(145deg,rgba(39,37,85,.92),rgba(14,20,49,.94));
+ box-shadow:0 18px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+#menu{gap:14px}
+#menu p{color:#d8d0f2;margin:4px 0 8px}
+button{
+ color:#fff9ff;background:linear-gradient(145deg,#a985ff,#6745bd);
+ border:1px solid rgba(238,224,255,.35);border-radius:15px;
+ padding:12px 22px;margin-top:8px;font-weight:750;letter-spacing:.015em;
+ box-shadow:0 5px 0 #38266f,0 9px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.28);
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #38266f,0 4px 12px rgba(0,0,0,.25)}
+button:disabled{filter:saturate(.45);opacity:.42}
+button.sm{
+ color:#eee8ff;background:linear-gradient(145deg,rgba(67,66,119,.96),rgba(35,39,81,.98));
+ border:1px solid rgba(190,174,255,.24);box-shadow:0 4px 0 #1a2048,0 8px 18px rgba(0,0,0,.2);
+}
+button.on{outline:2px solid var(--gold);outline-offset:2px}
+#hud{gap:7px;width:100%}
+#hud div{
+ flex:1 1 auto;min-width:54px;padding:9px 11px;border-radius:13px;
+ color:#f6edff;background:linear-gradient(145deg,rgba(71,61,125,.86),rgba(28,34,76,.9));
+ border:1px solid rgba(205,187,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#hud b{color:#ffe3a2}
+#best,#best2{color:#e5d9ff}
+.bar{background:rgba(8,12,35,.9);border:1px solid rgba(206,184,255,.22);height:10px}
+.bar i{background:linear-gradient(90deg,#6de4ff,#a78bfa,#ffd98a);box-shadow:0 0 12px rgba(151,132,255,.65)}
+#game{height:min(100%,900px);justify-content:flex-start}
+#top{gap:8px}
+#top button{font-size:14px;padding:10px 12px}
+#game canvas{
+ max-width:100%;height:auto!important;aspect-ratio:1/1;
+ border:2px solid rgba(213,190,255,.45);border-radius:19px;
+ background:#101638!important;
+ box-shadow:0 0 0 5px rgba(126,94,208,.12),0 12px 34px rgba(0,0,0,.48),0 0 26px rgba(125,103,255,.16);
+}
+#tools{gap:8px;margin:6px 0 0;flex-wrap:wrap;justify-content:center}
+#tools button{font-size:14px;padding:10px 13px}
+#grid{width:100%;max-width:100%;overflow-x:hidden}
+.wh{color:#f5dcff;text-shadow:0 2px 12px rgba(166,127,255,.5);font-size:17px}
+.wm{border:1px solid rgba(220,193,255,.38);box-shadow:0 12px 32px rgba(0,0,0,.4),inset 0 0 40px rgba(155,113,255,.13)}
+.nd{
+ color:#fff;background:linear-gradient(145deg,#b99aff,#6545b7)!important;
+ border:2px solid rgba(245,231,255,.7);box-shadow:0 5px 0 #38246e,0 8px 16px rgba(0,0,0,.4);
+ text-shadow:0 2px 5px rgba(22,13,48,.75);
+}
+.nd.boss{background:linear-gradient(145deg,#ffe6a1,#c58a35)!important;color:#3a2452;border-color:#fff0c8}
+.nd.cur{outline:3px solid #fff0b5;outline-offset:3px}
+.nd.chest{background:linear-gradient(145deg,#ffe6a1,#c58a35)!important;border-color:#fff0c8}
+.ac{background:linear-gradient(145deg,rgba(69,61,119,.8),rgba(28,33,73,.92));border:1px solid var(--line);border-radius:14px;color:#eee8ff}
+.ac:not(.ok){opacity:.58}
+#shl{width:100%;align-items:stretch}
+#shl button{width:100%;margin:0}
+#shc{color:#ffe3a2;font-weight:700}
+.jr input,#code{
+ box-sizing:border-box;border:1px solid rgba(204,181,255,.4);border-radius:12px;
+ background:rgba(9,14,39,.8);color:#fff;padding:11px;
+}
+#tip{background:rgba(28,27,68,.96);color:#fff;border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#ov{background:rgba(4,6,23,.78);backdrop-filter:blur(8px)}
+.card{
+ background:linear-gradient(145deg,#302b68,#171d43);color:#fff;
+ border:1px solid rgba(222,198,255,.35);border-radius:24px;
+ box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.card h2{color:#ffe4a8}
+#levels,#set,#ach,#shop{max-height:calc(100dvh - 24px);overflow-y:auto}
+#levels{align-items:center}
+#set textarea{max-width:100%}
+@media(max-width:380px){
+ body{padding:10px 6px;gap:8px}
+ #menu,#levels,#game,#set,#ach,#shop{padding:17px 12px;border-radius:21px}
+ #tools button{font-size:12px;padding:9px 10px}
+ #top button{font-size:12px;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ button{transition:none}
+}
+
 </style>
 </head>
 <body>
